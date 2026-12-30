@@ -183,8 +183,8 @@ function togglePass(){
  p.type=p.type==='password'?'text':'password';
 }
 function openPage(){
- let v=document.getElementById('pass').value.trim().toLowerCase();
- if(v==='rody'||v==='رودي'){
+ let v=document.getElementById('pass').value.trim();
+ if(v==='RODY'||v==='رودي'){
   document.getElementById('lockWrap').style.display='none';
   document.getElementById('envelopeWrap').style.display='block';
   window.scrollTo(0,0);
