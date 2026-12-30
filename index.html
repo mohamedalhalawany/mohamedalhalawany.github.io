@@ -1,45 +1,80 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>لنور عيني وحبيبة عمري</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;font-family:Tahoma,sans-serif;background:linear-gradient(180deg,#ff9fc6,#ffc7dd);color:#8a2a52;text-align:center;overflow-x:hidden;min-height:100vh}
-.box{max-width:380px;margin:20px auto;background:#fff8fb;padding:20px;border-radius:25px;box-shadow:0 5px 25px #f3b8cf;line-height:2;font-size:17px}
-input{padding:12px;border:2px solid #f49ac1;border-radius:15px;font-size:18px;text-align:center}
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,sans-serif;background:#ff9fc6 url('IMG-20261230-WA0080.webp') center center/cover no-repeat fixed;color:#8a2a52;text-align:center;overflow-x:hidden;min-height:100vh;transition:background 1s}
+body.inside{background:#2b0716 url('IMG-20261230-WA0085.webp') center center/cover no-repeat fixed}
 button{padding:12px 35px;border:0;border-radius:20px;background:#ec6fa5;color:#fff;font-size:18px;cursor:pointer}
-#main,#end{display:none}
 .fall{position:fixed;top:-40px;animation:fall linear forwards;pointer-events:none;z-index:9}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
-.line{min-height:34px}
-#song{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none}
+.spark{position:fixed;pointer-events:none;z-index:20;animation:sparkUp 1.2s ease-out forwards}
+@keyframes sparkUp{to{transform:translateY(-90px) scale(1.6);opacity:0}}
+
+/* صفحة كلمة السر */
+#lockWrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:25px 18px}
+.lockCard{position:relative;width:100%;max-width:360px;background:rgba(255,255,255,.45);backdrop-filter:blur(14px);border:1.5px solid rgba(255,255,255,.75);border-radius:35px;padding:48px 26px 28px;box-shadow:0 18px 45px rgba(194,24,91,.28)}
+.heartBadge{position:absolute;top:-28px;left:50%;transform:translateX(-50%);width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.75);border:1.5px solid rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 8px 20px rgba(194,24,91,.25)}
+.lockCard h1{font-family:'Aref Ruqaa','Amiri',serif;font-size:34px;line-height:1.7;margin:0;color:#a4134f;text-shadow:0 1px 0 #fff}
+.lockCard .sub{font-family:'Amiri',serif;font-size:19px;margin:2px 0 24px;color:#8a2a52}
+.passWrap{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.85);border:1.5px solid #f49ac1;border-radius:999px;padding:6px 16px}
+.passWrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:17px;text-align:center;color:#8a2a52;font-family:Tahoma,sans-serif;padding:9px 0}
+.passWrap input::placeholder{color:#c26a8d}
+.passWrap .icon{font-size:18px;cursor:pointer;user-select:none}
+#enterBtn{width:100%;margin-top:18px;padding:15px;border-radius:999px;background:linear-gradient(90deg,#f06292,#d81b60);font-size:21px;font-weight:bold;box-shadow:0 10px 24px rgba(216,27,96,.4)}
+.hint{margin:18px 0 0;font-size:15px;color:#7a2447}
+#wrong{margin:8px 0 0;min-height:24px;color:#c2185b;font-weight:bold}
+.made{margin-top:16px;font-family:'Amiri',serif;font-size:17px;color:#8a2a52}
 
 /* الجواب */
-#envelopeWrap{padding:70px 0 40px;cursor:pointer}
-.envelope{position:relative;width:300px;height:190px;margin:auto;background:#f9c5d9;border-radius:12px;box-shadow:0 15px 35px #eaa4c3}
+#envelopeWrap{padding:90px 0 40px;cursor:pointer}
+.envelope{position:relative;width:300px;height:190px;margin:auto;background:#f9c5d9;border-radius:12px;box-shadow:0 15px 35px rgba(194,24,91,.35)}
 .envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(35deg,transparent 49%,#f49ac1 50%),linear-gradient(-35deg,transparent 49%,#f49ac1 50%);border-radius:12px}
 .flap{position:absolute;top:0;left:0;width:0;height:0;border-left:150px solid transparent;border-right:150px solid transparent;border-top:105px solid #ec6fa5;transform-origin:top;transition:1s;z-index:3}
-.letter{position:absolute;left:15px;right:15px;top:15px;height:150px;background:#fff;border-radius:10px;z-index:2;transition:1s;display:flex;align-items:center;justify-content:center;font-size:20px;padding:10px;box-sizing:border-box}
-.seal{position:absolute;top:78px;left:50%;transform:translateX(-50%);width:55px;height:55px;background:#d6336c;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:27px;z-index:4;box-shadow:0 5px 15px #c2255c;animation:pulse 1.2s infinite}
-@keyframes pulse{50%{transform:translateX(-50%) scale(1.12)}}
+.letter{position:absolute;left:15px;right:15px;top:15px;height:150px;background:#fff;border-radius:10px;z-index:2;transition:1s;display:flex;align-items:center;justify-content:center;font-size:20px;padding:10px}
+.seal{position:absolute;top:78px;left:50%;transform:translateX(-50%);width:55px;height:55px;background:#d6336c;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:27px;z-index:4;box-shadow:0 5px 15px #c2255c}
 .open .flap{transform:rotateX(180deg);z-index:1}
 .open .letter{transform:translateY(-95px)}
 .open .seal{display:none}
-#tap{font-size:20px;font-weight:bold;margin-top:25px}
+#tap{font-size:20px;font-weight:bold;margin-top:25px;color:#a4134f;text-shadow:0 1px 0 #fff}
 
-/* كارت التاريخ والعداد */
-.dateCard{margin-top:25px;padding:22px 12px;border-radius:25px;background:linear-gradient(135deg,#ec6fa5,#d6336c);color:#fff;box-shadow:0 10px 25px #f3b8cf}
+/* الصفحة من جوه */
+#main{display:none;min-height:100vh;padding:22px 16px 35px}
+.progressWrap{max-width:360px;margin:0 auto 18px;background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.5);border-radius:999px;height:12px;overflow:hidden}
+#progress{height:100%;width:0;background:linear-gradient(90deg,#ff8fb8,#ff2e7e);border-radius:999px;transition:width .6s}
+#sceneNum{color:#ffd6e7;font-size:14px;margin:0 0 10px;text-shadow:0 1px 8px #000}
+.sceneCard{max-width:370px;margin:38vh auto 0;background:rgba(60,5,30,.38);backdrop-filter:blur(14px);border:1.5px solid rgba(255,182,213,.75);border-radius:32px;padding:30px 24px;box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 35px rgba(255,46,126,.35);animation:floaty 3.5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+#sceneText{font-family:'Amiri',serif;font-size:27px;line-height:1.9;color:#fff;min-height:105px;margin:0;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+#nextBtn{margin-top:20px;padding:14px 45px;border-radius:999px;background:linear-gradient(90deg,#f06292,#d81b60);font-size:20px;font-weight:bold;box-shadow:0 10px 25px rgba(216,27,96,.55)}
+#skipBtn{margin-top:14px;background:transparent;color:#ffd6e7;font-size:15px;text-decoration:underline;padding:5px}
+.dateCard{margin-top:8px;padding:22px 12px;border-radius:25px;background:linear-gradient(135deg,rgba(236,111,165,.92),rgba(214,51,108,.92));color:#fff}
 .dateCard h3{margin:0 0 15px;font-size:24px;letter-spacing:2px}
-.counter{display:flex;gap:8px;justify-content:center;direction:rtl}
+.counter{display:flex;gap:8px;justify-content:center}
 .unit{flex:1;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);border-radius:16px;padding:10px 2px}
 .unit b{display:block;font-size:24px;line-height:1.2}
 .unit span{font-size:13px}
 </style></head><body>
 
-<div class="box" id="lock">
-<h2>لنور عيني وحبيبة عمري</h2>
-<input id="pass" type="password" placeholder="الباسورد"><br><br>
-<button onclick="openPage()">ادخلي</button>
+<div id="lockWrap">
+<div class="lockCard">
+<div class="heartBadge">💗</div>
+<h1>لنور عيني<br>وحبيبة عمري</h1>
+<p class="sub">هذه الصفحة خاصة بكِ فقط ✨</p>
+<div class="passWrap">
+<span class="icon">🔒</span>
+<input id="pass" type="password" placeholder="اكتبي كلمة المرور هنا">
+<span class="icon" onclick="togglePass()">👁️</span>
+</div>
+<button id="enterBtn" onclick="openPage()">ادخلي ❤️</button>
+<p class="hint">💡 تلميح: كلمة المرور هي اسم أغلى حد عندي</p>
 <p id="wrong"></p>
+<p class="made">صُنع بحب لعينيكِ فقط 💗</p>
+</div>
 </div>
 
 <div id="envelopeWrap" style="display:none" onclick="openEnvelope()">
@@ -51,11 +86,12 @@ button{padding:12px 35px;border:0;border-radius:20px;background:#ec6fa5;color:#f
 <p id="tap">دوسي على الجواب 👆</p>
 </div>
 
-<div class="box" id="main">
-<div id="msg"></div>
-<button id="skip" onclick="skipTyping()">تخطي الكتابة</button>
-
-<div id="end">
+<div id="main">
+<p id="sceneNum"></p>
+<div class="progressWrap"><div id="progress"></div></div>
+<div class="sceneCard">
+<p id="sceneText"></p>
+<div id="end" style="display:none">
 <div class="dateCard">
 <h3>❤️ 31 / 12 / 2025 ❤️</h3>
 <div class="counter">
@@ -67,9 +103,12 @@ button{padding:12px 35px;border:0;border-radius:20px;background:#ec6fa5;color:#f
 <p style="margin:15px 0 0">وكل ثانية فيهم بحبك أكتر 💗</p>
 </div>
 </div>
+<button id="nextBtn" onclick="nextScene()">التالي 💗</button><br>
+<button id="skipBtn" onclick="skipAll()">تخطي للآخر</button>
+</div>
 </div>
 
-<div id="song"></div>
+<audio id="songAudio" src="song.mp3" loop preload="auto"></audio>
 
 <script>
 const lines=[
@@ -107,61 +146,80 @@ const lines=[
 "بحبك ❤️"
 ];
 
-let lineIndex=0,charIndex=0,typingTimer,currentLine,opened=false;
+let scene=0,charI=0,typeTimer,opened=false,finished=false;
 
-function typeLine(){
- if(lineIndex>=lines.length){
-  document.getElementById('skip').style.display='none';
-  document.getElementById('end').style.display='block';
-  window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
-  return;
- }
- if(charIndex===0){
-  currentLine=document.createElement('p');
-  currentLine.className='line';
-  document.getElementById('msg').appendChild(currentLine);
- }
- currentLine.textContent=lines[lineIndex].slice(0,charIndex+1);
- charIndex++;
- window.scrollTo(0,document.body.scrollHeight);
- if(charIndex<lines[lineIndex].length){
-  typingTimer=setTimeout(typeLine,45);
- }else{
-  lineIndex++;charIndex=0;
-  typingTimer=setTimeout(typeLine,700);
- }
+function showScene(){
+ clearTimeout(typeTimer);charI=0;
+ document.getElementById('sceneNum').innerText='💗 '+(scene+1)+' / '+lines.length+' 💗';
+ document.getElementById('progress').style.width=((scene+1)/lines.length*100)+'%';
+ typeChar();
 }
-
-function skipTyping(){
- clearTimeout(typingTimer);
- document.getElementById('msg').innerHTML=
- lines.map(function(l){return '<p class="line">'+l+'</p>'}).join('');
- document.getElementById('skip').style.display='none';
+function typeChar(){
+ let t=lines[scene];
+ document.getElementById('sceneText').innerText=t.slice(0,charI+1);
+ charI++;
+ if(charI<t.length)typeTimer=setTimeout(typeChar,40);
+}
+function nextScene(){
+ if(finished)return;
+ if(charI<lines[scene].length){clearTimeout(typeTimer);document.getElementById('sceneText').innerText=lines[scene];charI=lines[scene].length;return;}
+ burst(window.innerWidth/2,window.innerHeight*0.65);
+ if(scene<lines.length-1){scene++;showScene();}
+ else finish();
+}
+function finish(){
+ finished=true;
+ document.getElementById('sceneText').innerText='بحبك ❤️';
  document.getElementById('end').style.display='block';
+ document.getElementById('nextBtn').style.display='none';
+ document.getElementById('skipBtn').style.display='none';
+ document.getElementById('progress').style.width='100%';
+ for(let i=0;i<5;i++)setTimeout(()=>burst(Math.random()*window.innerWidth,window.innerHeight*0.4),i*350);
 }
+function skipAll(){scene=lines.length-1;showScene();finish();}
 
+function togglePass(){
+ let p=document.getElementById('pass');
+ p.type=p.type==='password'?'text':'password';
+}
 function openPage(){
- if(document.getElementById('pass').value.trim().toLowerCase()==='rody'){
-  document.getElementById('lock').style.display='none';
+ let v=document.getElementById('pass').value.trim().toLowerCase();
+ if(v==='rody'||v==='رودي'){
+  document.getElementById('lockWrap').style.display='none';
   document.getElementById('envelopeWrap').style.display='block';
+  window.scrollTo(0,0);
  }else{
   document.getElementById('wrong').innerText='جربي تاني يروحي';
  }
 }
-
 function openEnvelope(){
  if(opened)return;
  opened=true;
  document.getElementById('envelope').classList.add('open');
  document.getElementById('tap').innerText='بيفتح... 💗';
- document.getElementById('song').innerHTML=
- '<iframe width="1" height="1" src="https://www.youtube.com/embed/wxgs1RvrjyY?autoplay=1&loop=1&playlist=wxgs1RvrjyY" allow="autoplay" frameborder="0"></iframe>';
+ document.getElementById('songAudio').play();
  setTimeout(function(){
   document.getElementById('envelopeWrap').style.display='none';
+  document.body.classList.add('inside');
   document.getElementById('main').style.display='block';
-  typeLine();
+  window.scrollTo(0,0);
+  showScene();
  },1400);
 }
+
+function burst(x,y){
+ for(let i=0;i<14;i++){
+  let e=document.createElement('div');e.className='spark';
+  e.innerText=['💗','✨','💕','🌸'][Math.floor(Math.random()*4)];
+  e.style.left=(x-40+Math.random()*80)+'px';
+  e.style.top=(y-20+Math.random()*40)+'px';
+  e.style.fontSize=(16+Math.random()*22)+'px';
+  document.body.appendChild(e);setTimeout(()=>e.remove(),1300);
+ }
+}
+document.addEventListener('click',function(e){
+ if(document.body.classList.contains('inside'))burst(e.clientX,e.clientY);
+});
 
 setInterval(function(){
  let d=Date.now()-new Date('2025-12-31T00:00:00').getTime();
@@ -173,7 +231,7 @@ setInterval(function(){
 
 setInterval(function(){
  let e=document.createElement('div');e.className='fall';
- e.innerText=['🌸','💗','🌷','💕'][Math.floor(Math.random()*4)];
+ e.innerText=['🌸','💗','🌷','💕','🦋'][Math.floor(Math.random()*5)];
  e.style.left=Math.random()*100+'vw';
  e.style.fontSize=(18+Math.random()*20)+'px';
  e.style.animationDuration=(5+Math.random()*5)+'s';
